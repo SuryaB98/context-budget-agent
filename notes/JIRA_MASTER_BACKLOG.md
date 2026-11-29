@@ -13,12 +13,12 @@
 | **CBA-1** | Workspace Directory Structure & Git Ignore Verification | M1 | 🟢 Local / Browser | 0.5h | ✅ **DONE** (`1ad3f2b`) |
 | **CBA-2** | Pin $\tau^3$-bench Retail `v1.0.1` & Benchmark Selection Memo | M1 | 🟢 Local / Browser | 1.5h | ✅ **DONE** (`63bcae9`) |
 | **CBA-6** | Authoritative Token Accounting Script (`count_tokens.py`) | M2 | 🟢 Local CPU | 1.5h | ✅ **DONE** (`notes/retail_token_profile.json`) |
-| **CBA-7** | Literature Review & Research Gap Qualification (`paper_notes.md`) | Interim | 🟢 Local / Browser | 2.0h | 🟡 **DRAFT DONE — REVIEW & VERIFY** (`bae464e`) |
+| **CBA-7** | Literature Review & Research Gap Qualification (`paper_notes.md`) | Interim | 🟢 Local / Browser | 2.0h | ✅ **DONE** (`notes/paper_notes.md` verified `2026-11-26`) |
 | **CBA-8** | Audit $\tau^3$-bench `v1.0.1` Retail Tasks (Issue #384) & Freeze Train/Eval Split | M1 / M2 | 🟢 Local CPU | 1.0h | ✅ **DONE** (`configs/retail_task_split.json`) |
 | **CBA-9** | Implement Per-Component Context Budget Controller (`S`, `P`, `H` + Distractors) | M2 | 🟢 Local CPU | 3.0h | ✅ **DONE** (`src/budget_controller.py`, `17` unit tests) |
 | **CBA-10** | Implement 6 Deterministic Retail Policy Compliance Checkers (`R1`–`R6`) | M4 | 🟢 Local CPU | 3.0h | ✅ **DONE** (`src/compliance_checkers.py`, `8` rules, `12` tests) |
-| **CBA-11** | Compile & Submit Interim Report Document | Interim | 🟢 Local / Docs | 2.5h | ⏭️ **NEXT UP (Do #1)** |
-| **CBA-3** | Cloud GPU VM Provisioning (24 GB VRAM) & Driver Validation | M1 | 🔵 **GPU Window 1** | 1.0h | ⏳ Waiting for GPU Window 1 |
+| **CBA-11** | Compile & Submit Interim Report Document | Interim | 🟢 Local / Docs | 2.5h | ✅ **DONE** (`2026-11-29` — Portal submitted & mentor emailed) |
+| **CBA-3** | Cloud GPU VM Provisioning (24 GB VRAM) & Driver Validation | M1 | 🔵 **GPU Window 1** | 1.0h | ⏭️ **NEXT UP (GPU Window 1)** |
 | **CBA-4** | Deploy `Qwen3-1.7B` & `4B` with vLLM & Verify Hermes Tool Calling | M1 | 🔵 **GPU Window 1** | 1.0h | ⏳ Waiting for GPU Window 1 (Scripts Ready) |
 | **CBA-5** | $\tau^3$-bench Retail 1-Task Smoke Run & 50-Task Floor Pilot | M1 / M2 | 🔵 **GPU Window 1** | 3.0h | ⏳ Waiting for GPU Window 1 |
 | **CBA-12** | Hand-Label 30–50 Pilot Transcripts & Calibrate Compliance Checkers ($\ge 90\%$) | M4 | 🟢 Local / Browser | 2.5h | ⏳ After CBA-5 |
@@ -116,7 +116,7 @@ Finish `CBA-8` $\to$ `CBA-9` $\to$ `CBA-10` $\to$ `CBA-11` one by one right now 
 ---
 
 ### [CBA-11] Compile & Submit Interim Report Document
-- **Status:** ⏭️ **NEXT UP (#1)**
+- **Status:** ✅ **DONE** (`2026-11-29` — Interim Report PDF uploaded to Amrita Online portal and sent to mentor)
 - **Environment:** 🟢 Local / Google Docs / Word (Can be done on any device using `PORTABLE_WORK_PACKET.md`)
 - **Proposal Milestone:** Official Interim Report Submission
 - **Description:**  

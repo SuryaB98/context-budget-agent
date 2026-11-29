@@ -235,9 +235,11 @@ Planning
 *.h5
 *.pb
 
-# Experiment Tracking / Output Runs
+# Experiment Tracking / Output Runs & Generated SFT/Adapter Artifacts
 runs/*
 !runs/.gitkeep
+data/*.jsonl
+adapters/
 wandb/
 lightning_logs/
 *.log

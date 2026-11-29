@@ -68,9 +68,9 @@ Locked Design Decisions:
 
 ---
 
-## 5. Current Status & Immediate Next Queue (as of 2026-11-26)
+## 5. Current Status & Immediate Next Queue (as of 2026-11-29)
 
-- **Completed (Block 1 Engineering + Pre-GPU Harness + Interim Report Draft Ready — `40` offline `pytest` unit tests passing):**
+- **Completed (Block 1 Engineering + Pre-GPU Harness + Interim Report Submitted + Zero-GPU SFT/Calibration Prep — `52` offline `pytest` unit tests passing):**
   - `CBA-1` (`1ad3f2b`): Directory layout, `.gitignore`, baseline `README.md`.
   - `CBA-2` (`63bcae9`, amended `49928b1`): Benchmark pinning memo (`notes/benchmark_pinning.md`).
   - `CBA-4` scripts (`bae464e`, updated `49928b1`): `setup/run_vllm.sh` (`--max-model-len 12288`), `scripts/test_tool_call.py`.
@@ -79,14 +79,17 @@ Locked Design Decisions:
   - `CBA-9` (`0200033`): `src/budget_controller.py` (`ContextBudgetController` with exact Qwen3 BPE budgets, BM25 schema/policy selection, atomic history trimming, H4 summarization), `configs/sweep_grid.json`, `tests/test_budget_controller.py` (`17` unit tests).
   - `CBA-10` (`42d4141`): `src/compliance_checkers.py` (`8` deterministic rules `R1`–`R8` + calibration metrics), `tests/test_compliance_checkers.py` (`12` unit tests).
   - **`eval_runner` + `serving_profiler` + RunPod Launcher (`9b33279`):** `src/eval_runner.py`, `src/serving_profiler.py`, `setup/run_vllm_runpod.sh`, `tests/test_eval_runner.py` (`6` unit tests).
-  - **`CBA-11` Interim Report Package + GPU Window 1 Runbook:** `notes/Interim_Report_21CSA699A_Surya_B.md`, `notes/Interim_Report_21CSA699A_Surya_B.docx`, `notes/figures/system_architecture.png`, `scripts/generate_interim_docx.py`, and `notes/GPU_WINDOW_1_RUNBOOK.md`.
+  - **`CBA-11` Interim Report Submitted (`2026-11-29`):** Final signed Interim Report PDF uploaded to Amrita Online portal and sent to mentor; repo package includes `notes/Interim_Report_21CSA699A_Surya_B.md`, `notes/Interim_Report_21CSA699A_Surya_B.docx`, `notes/figures/system_architecture.png`, `scripts/generate_interim_docx.py`, and `notes/GPU_WINDOW_1_RUNBOOK.md`.
+  - **Zero-GPU Offline Prep (`CBA-12`, `CBA-15`, `CBA-16` scripts — `2026-11-29`):**
+    - `scripts/calibrate_compliance.py` + `tests/test_calibrate_compliance.py` (`3` tests): stratified pilot transcript sampler, blind labeling packet exporter, and `>= 90%` agreement/disagreement report generator (`CBA-12`).
+    - `src/build_sft_dataset.py` + `tests/test_build_sft_dataset.py` (`4` tests): strict train-only verifier-filtered (`TaskSuccess == 1` & `PolicyCompliant == 1`) SFT turn packager with hard eval-task/persona/unseen-distractor leakage guards, task-grouped 100%/50% JSONL export, and `notes/sft_data_card.md` (`CBA-15`).
+    - `src/train_lora_sft.py` + `tests/test_train_lora_sft.py` (`5` tests): LoRA SFT trainer (`2x2` grid `{50%, 100%} x r in {8, 32}`, `bf16`, exact assistant-turn loss masking, `--dry-run` CPU verification, and vLLM serving command export) (`CBA-16`).
 - **Immediate Next Queue:**
-  1. **Portal Submission (`CBA-11`):** Review/sign `notes/Interim_Report_21CSA699A_Surya_B.docx`, export to PDF, and submit on Amrita Online portal.
-  2. **GPU Window 1 (`CBA-3` -> `CBA-4` -> `CBA-5` — RunPod + 40 GB Network Volume):** Follow `notes/GPU_WINDOW_1_RUNBOOK.md` to provision `/workspace` volume, launch `setup/run_vllm_runpod.sh`, verify Hermes tool calling (`scripts/test_tool_call.py`), run 45-min 4-model floor screen (`Qwen3-1.7B / 4B / 8B / 14B` on A100 80 GB) + 50-task baseline pilot (`python -m src.eval_runner --grid baseline_pilot ...`).
-  3. **Local Calibration (`CBA-12` — Codespaces / Mac):** Hand-label 30–50 pilot transcripts and verify `>= 90%` checker agreement.
-  4. **GPU Window 2 (`CBA-13`, `CBA-14` — RunPod):** Core `2k/4k/8k` sweep (`--grid rq1_primary`), RQ1b policy retrieval (`--grid rq1b_policy_retrieval`), H4 prefix-cache ON/OFF probe (`--grid rq4_prefix_cache_h4`).
-  5. **GPU Window 3 (`CBA-15`, `CBA-16`, `CBA-17` — RunPod):** Verifier-filtered train-only SFT dataset, `2x2` LoRA ablations, Milestone 7 budget recovery / unseen tools (`--grid milestone7_unseen_tools`) / language retention evals.
-  6. **Final Wrap-up (`CBA-18` — Mac / CPU):** 10k paired bootstrap CIs, 5-class failure taxonomy, Matplotlib figures, `v1.0.0` release tag, final dissertation & viva deck.
+  1. **GPU Window 1 (`CBA-3` -> `CBA-4` -> `CBA-5` — RunPod + 40 GB Network Volume):** Follow `notes/GPU_WINDOW_1_RUNBOOK.md` to provision `/workspace` volume, launch `setup/run_vllm_runpod.sh`, verify Hermes tool calling (`scripts/test_tool_call.py`), run 45-min 4-model floor screen (`Qwen3-1.7B / 4B / 8B / 14B` on A100 80 GB) + 50-task baseline pilot (`python -m src.eval_runner --grid baseline_pilot ...`).
+  2. **Local Calibration (`CBA-12` — CPU):** Run `python scripts/calibrate_compliance.py sample ...`, hand-label 30–50 pilot transcripts, and run `evaluate` to verify `>= 90%` checker agreement.
+  3. **GPU Window 2 (`CBA-13`, `CBA-14` — RunPod):** Core `2k/4k/8k` sweep (`--grid rq1_primary`), RQ1b policy retrieval (`--grid rq1b_policy_retrieval`), H4 prefix-cache ON/OFF probe (`--grid rq4_prefix_cache_h4`).
+  4. **GPU Window 3 (`CBA-15`, `CBA-16`, `CBA-17` — RunPod):** Generate train-split trajectories, run `src/build_sft_dataset.py` & `src/train_lora_sft.py --preset grid_1.7b`, then run Milestone 7 budget recovery / unseen tools (`--grid milestone7_unseen_tools`) / language retention evals.
+  5. **Final Wrap-up (`CBA-18` — CPU):** 10k paired bootstrap CIs, 5-class failure taxonomy, Matplotlib figures, `v1.0.0` release tag, final dissertation & viva deck.
 
 ---
 
@@ -98,6 +101,9 @@ Locked Design Decisions:
 | `src/compliance_checkers.py` | 8-rule deterministic retail policy compliance engine (`R1`–`R8`) & `CBA-12` calibration helpers |
 | `src/eval_runner.py` | End-to-end evaluation harness (`BudgetedTurnExecutor`, streaming vLLM client, lazy `tau2` adapter, Decision D3 dual grader + `NLAssertionJudgeCache`, `--resume`, sweep presets) |
 | `src/serving_profiler.py` | vLLM Prometheus `/metrics` scraper (`gpu_prefix_cache_hit_rate` delta/gauge) & streaming TTFT/ITL profiler |
+| `src/build_sft_dataset.py` | `[CBA-15]` Strict train-only verifier-filtered SFT dataset builder (`100%`/`50%` task-grouped JSONL + `notes/sft_data_card.md`) |
+| `src/train_lora_sft.py` | `[CBA-16]` Qwen3 LoRA SFT trainer (`2x2` grid, exact assistant-turn loss masking, `bf16`, CPU `--dry-run`) |
+| `scripts/calibrate_compliance.py` | `[CBA-12]` Stratified pilot transcript sampler, blind labeling packet exporter & `>= 90%` agreement report CLI |
 | `configs/retail_task_split.json` | Frozen leak-free `50` Eval / `58` Train split (`6` vacuous excluded, `0` persona overlap) |
 | `configs/sweep_grid.json` | Experiment matrix for `RQ1`, schema compression, `RQ1b`, `RQ4` cache probe, and unseen tools |
 | `configs/retail_tools_openai.json` | Frozen OpenAI schemas for all `16` retail tools (`3,382` templated Qwen3 tokens) |
@@ -113,7 +119,7 @@ Locked Design Decisions:
 | `setup/run_vllm.sh` | CUDA Docker launcher for vLLM OpenAI-compatible server (bare-metal/VM hosts) |
 | `setup/run_vllm_runpod.sh` | RunPod-native direct `vllm serve` launcher (prefix-cache ON/OFF, LoRA modules, `/workspace/hf_cache`) |
 | `notes/GPU_WINDOW_1_RUNBOOK.md` | Copy-pasteable RunPod GPU Window 1 runbook (`CBA-3` → `CBA-4` → `CBA-5` + pod teardown) |
-| `scripts/` & `tests/` | `extract_retail_artifacts.py`, `audit_retail_tasks.py`, `count_tokens.py`, `test_tool_call.py`, `40` unit tests |
+| `scripts/` & `tests/` | `extract_retail_artifacts.py`, `audit_retail_tasks.py`, `count_tokens.py`, `test_tool_call.py`, `calibrate_compliance.py`, `52` unit tests |
 
 ---
 
